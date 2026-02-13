@@ -1,0 +1,18 @@
+<table class="table" class="w-25">
+    <thead>
+        <tr>
+            <th scope="col">Last</th>
+            <th scope="col">Handle</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let data of roleList">
+            <td>{{data.roleId}}</td>
+            <th scope="row">{{data.role}}</th>
+        </tr>
+    </tbody>
+</table>
+
+<select>
+    <option *ngFor="let data of roleList" value="data.roleId">{{data.role}}</option>
+</select>

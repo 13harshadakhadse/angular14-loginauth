@@ -1,0 +1,137 @@
+<div class="container">
+    <div class="row">
+        <div class="col-8">
+            <div class="card">
+                <div class="card-header bg-success">
+                    client List
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Sr No</th>
+                                        <th>Company Name</th>
+                                        <th>Person Name</th>
+                                        <th>Contact No. </th>
+                                        <th>City </th>
+                                        <th> Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    <tr>
+                                        <td> $index + 1 </td>
+                                        <td> item.companyName </td>
+                                        <td> i contactPersonName </td>
+                                        <td> contactNo </td>
+                                        <td> city </td>
+                                        <td>
+                                            <div class="col-5 btn btn-success" (click)="onEditClientProject( )">Edit</div>
+                                            <div class="col-6 btn btn-danger mx-1" (click)="onDeleteClientProject()">Delet</div>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-4">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    New Client
+                </div>
+
+                <div class="card-body">
+                    <form [formGroup]="ProjectForm">
+                        <div class="row">
+                            <div class="col-6 ">
+                                <label for="clientName">Project Name</label>
+                                <input type="text" formControlName="projectName" class="form-control">
+                            </div>
+
+                            <div class="col-6">
+                                <label for="clientName">Contact Person</label>
+                                <input type="text" formControlName="contactPerson" class="form-control">
+
+                            </div>
+
+
+                            <div class="col-6 ">
+                                <label for="clientName">Start Date</label>
+                                <input type="Date" formControlName="startDate" class="form-control">
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Expected Date</label>
+                                <input type="Date" formControlName="expectedEndDate" class="form-control">
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Contact Mobile</label>
+                                <input type="text" formControlName="contactPersonContactNo" class="form-control">
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Contact Email</label>
+                                <input type="text" formControlName="contactPersonEmailId" class="form-control">
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Total Employee</label>
+                                <input type="number" formControlName="totalEmpWorking" class="form-control">
+                            </div>
+
+                            <div class="col-12 mt-2">
+                                <label for="clientName">Project Description</label>
+                                <textarea type="text" formControlName="projectDetails" class="form-control">
+                                </textarea>
+                            </div>
+
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Project Cost</label>
+                                <input type="text" formControlName="projectCost" class="form-control">
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Select client</label>
+                                <select formControlName="clientId" class="form-control"> 
+                                    <option value="">Select client</option>
+                                    @for (item of cilentList; track $index) {
+                                        <option [value]="item.clientId">{{item.companyName}}  </option>
+                                    }
+                                </select>
+
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Lead By</label>
+                                <select formControlName="leadByEmpId" class="form-control"> 
+                                    <option value="">Select Employe</option>
+                                    @for (item of employeList; track $index) {
+                                        <option [value]="item.empId">{{item.empName}} - {{item.empCode}} </option>
+                                    }
+                                </select>
+
+                            </div>
+
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6 mt-2">
+                                <button type="button" class="btn ml-2 btn-secondary">Cancel</button>
+                            </div>
+                            <div class="col-6 mt-2">
+                                <button type="submit" class="btn btn-success" (click)="onSaveProject()">
+                               submit
+                            </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

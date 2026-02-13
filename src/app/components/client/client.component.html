@@ -1,0 +1,161 @@
+<div class="container">
+    <div>
+
+        <div>{{firstName()}}</div>
+        <button (click)="shaneFirstName()">change name</button> @for (item of userList$ |async; track $index) {
+        <ul>
+            <li>{{item.name}}</li>
+        </ul>
+        }
+    </div>
+    <div class="row">
+        <div class="col-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    client List {{currentDate | date}}
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Sr No</th>
+                                        <th>Project Name</th>
+                                        <th>client name</th>
+                                        <th>start date </th>
+                                        <th>Employe NAme </th>
+                                        <th> </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (item of projectList(); track $index) {
+                                    <tr>
+                                        <td>{{$index + 1}}</td>
+                                        <td>{{item.projectName| uppercase}}</td>
+                                        <td>{{item.clientName}}</td>
+                                        <td>{{item.startDate}}</td>
+                                        <td>{{item.empName}}</td>
+                                        <td>
+                                            <!-- <div class="col-5 btn btn-success" (click)="onEdit(item)">Edit</div>
+                                            <div class="col-6 btn btn-danger mx-1" (click)="onDeleteClient(item.clientId)">Delet</div> -->
+                                        </td>
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Sr No</th>
+                                        <th>Company Name</th>
+                                        <th>Person Name</th>
+                                        <th>Contact No. </th>
+                                        <th>City </th>
+                                        <th> </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (item of cilentList; track $index) {
+                                    <tr>
+                                        <td>{{$index + 1}}</td>
+                                        <td>{{item.companyName | uppercase}}</td>
+                                        <td>{{item.contactPersonName}}</td>
+                                        <td>{{item.contactNo}}</td>
+                                        <td>{{item.city}}</td>
+                                        <td>
+                                            <div class="col-5 btn btn-success" (click)="onEdit(item)">Edit</div>
+                                            <div class="col-6 btn btn-danger mx-1" (click)="onDeleteClient(item.clientId)">Delet</div>
+                                        </td>
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-4">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    New Client
+                </div>
+
+                <div class="card-body">
+                    <form #myForm="ngForm">
+                        <div class="row">
+                            <div class="col-6">
+                                <label for="clientName">Person Name</label>
+                                <input type="text" name="PersonName" required #PersonName="ngModel" minLength="5" [(ngModel)]="cilentObj.contactPersonName"> @if (PersonName.touched) { @if (PersonName?.errors?.['required'] ){
+                                <div class="text-danger"> Name is required
+                                </div>
+                                } @if (PersonName?.errors?.['minlength']){
+                                <div class="text-danger">min 5 caracter required
+                                </div>
+                                } }
+                            </div>
+
+
+                            <div class="col-6 ">
+                                <label for="clientName">Company Name</label>
+                                <input type="text" [(ngModel)]="cilentObj.companyName" class="form-control" name="PersonName">
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">contact No</label>
+                                <input type="text" [(ngModel)]="cilentObj.contactNo" class="form-control" name="PersonName">
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">City</label>
+                                <input type="text" [(ngModel)]="cilentObj.city" class="form-control" name="city">
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">State</label>
+                                <input type="text" [(ngModel)]="cilentObj.state" class="form-control" name="state">
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">pincode</label>
+                                <input type="number" [(ngModel)]="cilentObj.pincode" class="form-control" name="pincode">
+                            </div>
+
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Address</label>
+                                <textarea type="text" [(ngModel)]="cilentObj.address" class="form-control" name="address">
+                                </textarea>
+                            </div>
+
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Employee Strength</label>
+                                <input type="text" [(ngModel)]="cilentObj.employeeStrength" class="form-control" name="employeeStrength">
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Gst No</label>
+                                <input type="text" [(ngModel)]="cilentObj.gstNo" class="form-control" name="gstNo">
+                            </div>
+
+                            <div class="col-6 mt-2">
+                                <label for="clientName">Reg No</label>
+                                <input type="text" [(ngModel)]="cilentObj.regNo" class="form-control" name="regNo">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6 mt-2">
+                                <button type="button" class="btn ml-2 btn-secondary">Cancel</button>
+                            </div>
+                            <div class="col-6 mt-2">
+                                <button type="submit" class="btn btn-success" [disabled]="myForm.invalid" (click)="onSaveClient()">
+                                {{cilentObj.clientId == 0 ? 'Save Client' : 'Update Client'}}
+                            </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

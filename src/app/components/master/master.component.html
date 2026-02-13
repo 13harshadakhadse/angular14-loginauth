@@ -1,0 +1,17 @@
+<div>
+    <div class="nav justify-content-center py-4">
+        <div>
+
+            <button type="button" class="btn " (click)="onCurrentTab('Roles')" [ngClass]="currentComponent == 'Roles' ? ' btn-outline-primary': ' ' ">Roles</button>
+            <button type="button" class="btn ml-2" (click)="onCurrentTab('Designation')" [ngClass]="currentComponent == 'Designation' ? ' btn-outline-primary': ' '">Designation</button>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12" *ngIf="currentComponent == 'Roles'">
+        <app-roles></app-roles>
+    </div>
+    <div class="col-12" *ngIf="currentComponent == 'Designation' ">
+        <app-dasignation></app-dasignation>
+    </div>
+</div>
